@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصتي التعليمية - منيرة عاصي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="exams.css">
+                <link rel="stylesheet" href="lessons.css">
+                                <link rel="stylesheet" href="video.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+<header class="main-header">
+    <div class="header-container">
+        <div class="brand-logo" onclick="goHome(0)">
+            <div class="logo-icon">MA</div>
+            <span class="teacher-name">منيرة عاصي</span>
+        </div>
+        <nav class="nav-links">
+            <button class="nav-link active" onclick="goHome(0)"><i class="fas fa-home"></i> الرئيسية</button>
+            <button class="nav-link" onclick="showContact(2)"><i class="fas fa-envelope"></i> تواصل معي</button>
+        </nav>
+    </div>
+</header>
+
+<main class="app-content">
+    <div id="dashboard-view" class="dashboard-grid fade-in">
+      <div class="dash-card" onclick="openExams()">
+    <div class="card-icon"><i class="fas fa-edit"></i></div>
+    <h2>اختبارات ذكية</h2>
+                 <p>اختبر مستواك وطور مهاراتك من خلال تمارين تفاعلية.</p>
+            <span class="card-action">اختبر نفسك <i class="fas fa-arrow-left"></i></span>
+
+</div>
+
+  
+
+        <div class="dash-card" onclick="openLessons()">
+            <div class="card-icon"><i class="fas fa-book-open"></i></div>
+             <h2>مكتبة الدروس</h2>
+            <p>استكشف المحتوى التعليمي وقواعد اللغة والملفات الشاملة.</p>
+          
+            <span class="card-action">استعراض <i class="fas fa-arrow-left"></i></span>
+        </div>
+
+        <div class="dash-card video-card" onclick="openVideos()">
+            <div class="video-badge">جديد</div>
+            <div class="card-icon"><i class="fas fa-play-circle"></i></div>
+            <h2>الفيديوهات اليومية</h2>
+            <p>شاهد الفيديوهات التعليمية اليومية لتطوير مهاراتك.</p>
+            <span class="card-action">شاهد الآن <i class="fas fa-arrow-left"></i></span>
+        </div>
+        
+        <div class="dash-card" onclick="showAboutMe(2)">
+    <div class="card-icon"><i class="fas fa-star"></i></div>
+    <h2>من هي منيره</h2>
+    <p>مدرسة لغة إنجليزية شغوفة بتقديم أفضل طرق التعلم التفاعلية.</p>
+    <span class="card-action">تعرف علي أكثر <i class="fas fa-arrow-left"></i></span>
+</div> </div>
+    
+
+    <div id="content-viewer" class="content-viewer" style="display:none;">
+        <aside class="lesson-sidebar">
+            <ul id="file-list"></ul>
+        </aside>
+        <section class="main-viewer-area" style="flex:1;">
+            <iframe id="main-viewer" src="" style="width:100%; height:100%; border:none;"></iframe>
+        </section>
+    </div>
+
+    <div id="contact-box" class="dashboard-grid" style="display:none;"></div>
+</main>
+<div id="full-viewer" class="full-screen-viewer" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: white; z-index: 9999; flex-direction: column;">
+    <div class="viewer-header" style="background: var(--white); padding: 15px 25px; border-bottom: 4px solid #eaddca; display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="viewing-file-name" style="color: var(--primary-red); margin: 0;">اسم الدرس</h3>
+        <button onclick="closeFullScreen()" class="nav-link active" style="cursor: pointer; padding: 10px 25px; border-radius: 50px; border: none; background: var(--primary-red); color: white;">
+            <i class="fas fa-times"></i> إغلاق العرض
+        </button>
+    </div>
+    
+    <iframe id="file-iframe" src="" style="width: 100%; flex-grow: 1; border: none;"></iframe>
+</div>
+<script src="script.js"></script>
+<script src="exams.js"></script>
+<script src="lessons.js"></script>
+<script src="video.js"></script>
+
+</body>
+</html>
